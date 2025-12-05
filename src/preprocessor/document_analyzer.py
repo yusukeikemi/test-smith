@@ -482,6 +482,69 @@ class DocumentAnalyzer:
                 re.findall(r"^\s*(?://|/\*)", content, re.MULTILINE)
             )
 
+        elif programming_language == "c":
+            # C specific analysis
+            code_metadata["function_count"] = len(
+                re.findall(
+                    r"^\s*(?:static\s+|inline\s+|extern\s+)?(?:void|int|char|float|double|long|short|unsigned|signed|struct\s+\w+|enum\s+\w+|\w+_t)\s+\*?\w+\s*\([^;]*\)\s*\{",
+                    content,
+                    re.MULTILINE,
+                )
+            )
+            code_metadata["struct_count"] = len(
+                re.findall(r"^\s*(?:typedef\s+)?struct\s+\w*\s*\{", content, re.MULTILINE)
+            )
+            code_metadata["import_count"] = len(
+                re.findall(r"^\s*#include\s+[<\"].*[>\"]\s*$", content, re.MULTILINE)
+            )
+            code_metadata["comment_lines"] = len(
+                re.findall(r"^\s*(?://|/\*|\*)", content, re.MULTILINE)
+            )
+            code_metadata["macro_count"] = len(
+                re.findall(r"^\s*#define\s+\w+", content, re.MULTILINE)
+            )
+            code_metadata["typedef_count"] = len(
+                re.findall(r"^\s*typedef\s+", content, re.MULTILINE)
+            )
+
+        elif programming_language == "cpp":
+            # C++ specific analysis
+            code_metadata["function_count"] = len(
+                re.findall(
+                    r"^\s*(?:virtual\s+|static\s+|inline\s+|explicit\s+|constexpr\s+)?(?:void|int|char|float|double|bool|auto|long|short|unsigned|signed|std::\w+|\w+)\s+\*?\w+(?:::\w+)?\s*\([^;]*\)\s*(?:const)?\s*(?:override)?\s*(?:noexcept)?\s*\{",
+                    content,
+                    re.MULTILINE,
+                )
+            )
+            code_metadata["class_count"] = len(
+                re.findall(r"^\s*(?:template\s*<[^>]*>\s*)?class\s+\w+", content, re.MULTILINE)
+            )
+            code_metadata["struct_count"] = len(
+                re.findall(r"^\s*(?:template\s*<[^>]*>\s*)?struct\s+\w+", content, re.MULTILINE)
+            )
+            code_metadata["import_count"] = len(
+                re.findall(r"^\s*#include\s+[<\"].*[>\"]\s*$", content, re.MULTILINE)
+            )
+            code_metadata["comment_lines"] = len(
+                re.findall(r"^\s*(?://|/\*|\*)", content, re.MULTILINE)
+            )
+            code_metadata["namespace_count"] = len(
+                re.findall(r"^\s*namespace\s+\w+", content, re.MULTILINE)
+            )
+            code_metadata["template_count"] = len(
+                re.findall(r"^\s*template\s*<", content, re.MULTILINE)
+            )
+            # Qt-specific detection (useful for GhostCytometer)
+            code_metadata["is_qt"] = bool(
+                re.search(r"(?:Q_OBJECT|QWidget|QMainWindow|QDialog|signals:|slots:)", content)
+            )
+            code_metadata["has_qt_signals"] = bool(
+                re.search(r"\bsignals:\b|\bQ_SIGNALS\b", content)
+            )
+            code_metadata["has_qt_slots"] = bool(
+                re.search(r"\bslots:\b|\bQ_SLOTS\b", content)
+            )
+
         elif programming_language == "csharp":
             # C# specific analysis
             code_metadata["function_count"] = len(

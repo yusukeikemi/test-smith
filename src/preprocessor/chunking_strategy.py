@@ -157,6 +157,69 @@ class ChunkingStrategy:
             " ",
             "",
         ],
+        "c": [
+            "\n\nvoid ",  # Function definitions
+            "\n\nint ",
+            "\n\nchar ",
+            "\n\nfloat ",
+            "\n\ndouble ",
+            "\n\nlong ",
+            "\n\nshort ",
+            "\n\nunsigned ",
+            "\n\nsigned ",
+            "\n\nstatic ",
+            "\n\nextern ",
+            "\n\ninline ",
+            "\n\n#include ",  # Preprocessor directives
+            "\n\n#define ",
+            "\n\n#ifdef ",
+            "\n\n#ifndef ",
+            "\n\n#if ",
+            "\n\n#endif",
+            "\n\nstruct ",  # Struct definitions
+            "\n\ntypedef ",
+            "\n\nenum ",
+            "\n\nunion ",
+            "\n\n",
+            "\n",
+            " ",
+            "",
+        ],
+        "cpp": [
+            "\n\nclass ",  # Class definitions
+            "\n\nnamespace ",  # Namespace
+            "\n\ntemplate ",  # Templates
+            "\n\nvoid ",  # Function definitions
+            "\n\nint ",
+            "\n\nchar ",
+            "\n\nfloat ",
+            "\n\ndouble ",
+            "\n\nbool ",
+            "\n\nauto ",
+            "\n\nstatic ",
+            "\n\nextern ",
+            "\n\ninline ",
+            "\n\nvirtual ",
+            "\n\nexplicit ",
+            "\n\nconstexpr ",
+            "\n\npublic:",  # Access modifiers
+            "\n\nprivate:",
+            "\n\nprotected:",
+            "\n\n#include ",  # Preprocessor directives
+            "\n\n#define ",
+            "\n\n#ifdef ",
+            "\n\n#ifndef ",
+            "\n\n#pragma ",
+            "\n\nstruct ",  # Type definitions
+            "\n\nenum ",
+            "\n\nunion ",
+            "\n\ntypedef ",
+            "\n\nusing ",
+            "\n\n",
+            "\n",
+            " ",
+            "",
+        ],
         "csharp": [
             "\n\nnamespace ",  # Namespace declarations
             "\n\npublic class ",  # Public class definitions
